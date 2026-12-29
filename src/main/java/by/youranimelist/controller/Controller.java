@@ -1,5 +1,6 @@
 package by.youranimelist.controller;
 
+import lombok.extern.log4j.Log4j2;
 import by.youranimelist.controller.command.Command;
 import by.youranimelist.controller.command.CommandHelper;
 import by.youranimelist.controller.command.exception.CommandException;
@@ -11,8 +12,6 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.apache.logging.log4j.Level;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 import java.io.IOException;
 
@@ -23,9 +22,8 @@ import java.io.IOException;
  */
 @WebServlet("/controller")
 @MultipartConfig
+@Log4j2
 public class Controller extends HttpServlet {
-    private static final Logger logger = LogManager.getLogger(Controller.class);
-
     /**
      * Initializes the JDBC driver.
      */

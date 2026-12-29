@@ -1,5 +1,6 @@
 package by.youranimelist.controller.command.impl;
 
+import lombok.extern.log4j.Log4j2;
 import by.youranimelist.controller.RedirectAddress;
 import by.youranimelist.controller.RequestParameter;
 import by.youranimelist.controller.command.Command;
@@ -8,15 +9,13 @@ import by.youranimelist.service.UserService;
 import by.youranimelist.service.exception.ServiceException;
 import by.youranimelist.service.factory.ServiceFactory;
 import jakarta.servlet.http.HttpServletRequest;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 /**
  * The BanCommand class is an implementation of the Command interface.
  * It handles the request to ban a user and redirects to the user's profile page.
  */
+@Log4j2
 public class BanCommand implements Command {
-    private static final Logger logger = LogManager.getLogger(BanCommand.class);
     /**
      * Executes the command to ban a user and redirects to the user's profile page.
      *

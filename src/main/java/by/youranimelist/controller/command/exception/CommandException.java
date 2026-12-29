@@ -1,16 +1,10 @@
 package by.youranimelist.controller.command.exception;
 
+import lombok.experimental.StandardException;
+
 /**
  * The CommandException class represents an exception that can occur in a command.
- * It extends the Exception class.
  */
+@StandardException
 public class CommandException extends Exception {
-    /**
-     * Constructs a new CommandException with the specified error message.
-     *
-     * @param message the error message
-     */
-    public CommandException(String message) {
-        super(message);
-    }
 }

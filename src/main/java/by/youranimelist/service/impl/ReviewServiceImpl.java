@@ -1,5 +1,6 @@
 package by.youranimelist.service.impl;
 
+import lombok.extern.log4j.Log4j2;
 import by.youranimelist.bean.AnimeReview;
 import by.youranimelist.dao.AnimeDAO;
 import by.youranimelist.dao.ReviewDAO;
@@ -8,8 +9,6 @@ import by.youranimelist.dao.factory.DAOFactory;
 import by.youranimelist.service.ReviewService;
 import by.youranimelist.service.exception.ServiceException;
 import org.apache.logging.log4j.Level;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 import java.util.List;
 
@@ -18,9 +17,8 @@ import java.util.List;
  * It provides methods to retrieve and add anime reviews, as well as
  * get a specific review for a user and anime.
  */
+@Log4j2
 public class ReviewServiceImpl implements ReviewService {
-    private static final Logger logger = LogManager.getLogger(ReviewServiceImpl.class);
-
     /**
      * Retrieves a specific review for a user and anime.
      *

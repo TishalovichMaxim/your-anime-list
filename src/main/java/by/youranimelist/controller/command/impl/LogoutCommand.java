@@ -1,20 +1,19 @@
 package by.youranimelist.controller.command.impl;
 
+import lombok.extern.log4j.Log4j2;
 import by.youranimelist.controller.JspPage;
 import by.youranimelist.controller.SessionAttribute;
 import by.youranimelist.controller.command.Command;
 import by.youranimelist.controller.command.exception.CommandException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 /**
  * The LogoutCommand class is an implementation of the Command interface.
  * It handles the request to log out the user.
  */
+@Log4j2
 public class LogoutCommand implements Command {
-    private static final Logger logger = LogManager.getLogger(LogoutCommand.class);
     /**
      * Executes the command to log out the user.
      *

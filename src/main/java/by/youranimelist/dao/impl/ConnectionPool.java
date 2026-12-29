@@ -1,9 +1,8 @@
 package by.youranimelist.dao.impl;
 
+import lombok.extern.log4j.Log4j2;
 import by.youranimelist.dao.exception.DAOException;
 import org.apache.logging.log4j.Level;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -15,6 +14,7 @@ import java.util.concurrent.TimeUnit;
 /**
  * Class that represents pool of connection to mysql database.
  */
+@Log4j2
 public class ConnectionPool {
     /**
      * Constant, that represents capacity of connection pool.
@@ -40,7 +40,6 @@ public class ConnectionPool {
      * Connection pool object for singleton pattern.
      */
     private static ConnectionPool connectionPool = null;
-    private static final Logger logger = LogManager.getLogger(ConnectionPool.class);
     /**
      * Blocking queue of connection to database.
      */

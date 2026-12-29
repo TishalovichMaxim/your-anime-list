@@ -1,5 +1,6 @@
 package by.youranimelist.controller.command.impl;
 
+import lombok.extern.log4j.Log4j2;
 import by.youranimelist.bean.User;
 import by.youranimelist.controller.JspPage;
 import by.youranimelist.controller.RequestAttribute;
@@ -10,15 +11,13 @@ import by.youranimelist.service.UserService;
 import by.youranimelist.service.exception.ServiceException;
 import by.youranimelist.service.factory.ServiceFactory;
 import jakarta.servlet.http.HttpServletRequest;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 /**
  * The ProfileCommand class is an implementation of the Command interface.
  * It represents a command that handles the request to view a user's profile.
  */
+@Log4j2
 public class ProfileCommand implements Command {
-    private static final Logger logger = LogManager.getLogger(ProfileCommand.class);
     /**
      * Executes the command to view a user's profile.
      *

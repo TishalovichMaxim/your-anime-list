@@ -1,6 +1,7 @@
 package by.youranimelist.controller;
 
 import by.youranimelist.controller.command.CommandName;
+import lombok.Getter;
 
 /**
  * This enum class represents the redirect addresses used in the application.
@@ -8,6 +9,7 @@ import by.youranimelist.controller.command.CommandName;
  * The redirect addresses are used to redirect the user to different pages based on the result of a command execution.
  * The addresses are constructed using a base address and the corresponding command name in lowercase.
  */
+@Getter
 public enum RedirectAddress {
     ERROR(CommandName.NO_SUCH_COMMAND.name()),
     LOGIN_SUCCESS(CommandName.ANIME_LIST.name()),
@@ -32,13 +34,5 @@ public enum RedirectAddress {
      */
     RedirectAddress(String address) {
         this.address = BASE_ADDRESS + address.toLowerCase();
-    }
-
-    /**
-     * Returns the full address.
-     * @return the full address
-     */
-    public String getAddress() {
-        return address;
     }
 }

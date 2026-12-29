@@ -1,5 +1,6 @@
 package by.youranimelist.controller.command.impl;
 
+import lombok.extern.log4j.Log4j2;
 import by.youranimelist.bean.Anime;
 import by.youranimelist.controller.RedirectAddress;
 import by.youranimelist.controller.RequestParameter;
@@ -12,8 +13,6 @@ import by.youranimelist.service.factory.ServiceFactory;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.Part;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 import java.io.IOException;
 
@@ -21,8 +20,8 @@ import java.io.IOException;
  * The DoAddAnimeCommand class is an implementation of the Command interface.
  * It handles the request to add a new anime and performs the necessary operations to add the anime to the database.
  */
+@Log4j2
 public class DoAddAnimeCommand implements Command {
-    private static final Logger logger = LogManager.getLogger(DoAddAnimeCommand.class);
     /**
      * Executes the command to add a new anime and performs the necessary operations to add the anime to the database.
      *

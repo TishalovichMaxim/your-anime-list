@@ -1,14 +1,10 @@
 package by.youranimelist.dao.exception;
 
+import lombok.experimental.StandardException;
+
 /**
- * An exception that provides information of DAO layer error.
+ * Exception thrown by the DAO layer.
  */
-public class DAOException extends Exception{
-    /**
-     * Constructs DAOException object with a given message
-     * @param message message of the exception
-     */
-    public DAOException(String message){
-        super(message);
-    }
+@StandardException
+public class DAOException extends Exception {
 }

@@ -1,5 +1,6 @@
 package by.youranimelist.controller.command.impl;
 
+import lombok.extern.log4j.Log4j2;
 import by.youranimelist.bean.Anime;
 import by.youranimelist.bean.AnimeReview;
 import by.youranimelist.bean.User;
@@ -16,8 +17,6 @@ import by.youranimelist.service.exception.ServiceException;
 import by.youranimelist.service.factory.ServiceFactory;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 import java.util.List;
 
@@ -25,8 +24,8 @@ import java.util.List;
  * The ShowAnimeCommand class is an implementation of the Command interface.
  * It represents a command that handles the request to show detailed information about an anime.
  */
+@Log4j2
 public class ShowAnimeCommand implements Command {
-    private static final Logger logger = LogManager.getLogger(ShowAnimeCommand.class);
     /**
      * Executes the command to show detailed information about an anime.
      *

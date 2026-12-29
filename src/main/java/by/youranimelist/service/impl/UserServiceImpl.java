@@ -1,5 +1,6 @@
 package by.youranimelist.service.impl;
 
+import lombok.extern.log4j.Log4j2;
 import by.youranimelist.bean.User;
 import by.youranimelist.dao.UserDAO;
 import by.youranimelist.dao.exception.DAOException;
@@ -7,17 +8,14 @@ import by.youranimelist.dao.factory.DAOFactory;
 import by.youranimelist.service.UserService;
 import by.youranimelist.service.exception.ServiceException;
 import org.apache.logging.log4j.Level;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 /**
  * UserServiceImpl is an implementation of the UserService interface.
  * It provides methods for user login, registration, retrieving user information, banning and unbanning users.
  * This class interacts with the UserDAO to perform database operations related to users.
  */
+@Log4j2
 public class UserServiceImpl implements UserService {
-    private static final Logger logger = LogManager.getLogger(UserServiceImpl.class);
-
     /**
      * Authenticates a user by checking the login and password.
      *

@@ -1,12 +1,11 @@
 package by.youranimelist.dao.impl;
 
+import lombok.extern.log4j.Log4j2;
 import by.youranimelist.bean.Anime;
 import by.youranimelist.bean.AnimeReview;
 import by.youranimelist.dao.AnimeDAO;
 import by.youranimelist.dao.exception.DAOException;
 import org.apache.logging.log4j.Level;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -16,9 +15,8 @@ import java.util.List;
  * This class implements the AnimeDAO interface and provides methods to interact with the database
  * for CRUD operations related to Anime objects.
  */
+@Log4j2
 public class SQLAnimeDAO implements AnimeDAO {
-    private static final Logger logger = LogManager.getLogger(SQLAnimeDAO.class);
-
     /**
      * Adds a new Anime object to the database.
      *

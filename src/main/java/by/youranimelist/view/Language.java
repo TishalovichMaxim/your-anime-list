@@ -1,8 +1,13 @@
 package by.youranimelist.view;
 
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+
 /**
  * This class represents the language of the application.
  */
+@Getter
+@RequiredArgsConstructor
 public enum Language {
     ENGLISH("en"),
     RUSSIAN("ru")
@@ -12,22 +17,4 @@ public enum Language {
      * Short name of the language.
      */
     private final String name;
-
-    /**
-     * Constructs a Language object with the specified name.
-     *
-     * @param name the short name of the language
-     */
-    Language(String name) {
-        this.name = name;
-    }
-
-    /**
-     * Returns the short name of the language.
-     *
-     * @return the short name of the language
-     */
-    public String getName() {
-        return name;
-    }
 }

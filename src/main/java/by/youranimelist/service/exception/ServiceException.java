@@ -1,16 +1,10 @@
 package by.youranimelist.service.exception;
 
+import lombok.experimental.StandardException;
+
 /**
  * The ServiceException class represents an exception specific to the service layer of the application.
- * It extends the Exception class.
  */
+@StandardException
 public class ServiceException extends Exception {
-    /**
-     * Constructs a new ServiceException with the specified error message.
-     *
-     * @param message the error message
-     */
-    public ServiceException(String message) {
-        super(message);
-    }
 }

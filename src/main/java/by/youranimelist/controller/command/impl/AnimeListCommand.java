@@ -1,5 +1,6 @@
 package by.youranimelist.controller.command.impl;
 
+import lombok.extern.log4j.Log4j2;
 import by.youranimelist.bean.Anime;
 import by.youranimelist.controller.JspPage;
 import by.youranimelist.controller.RequestParameter;
@@ -9,16 +10,14 @@ import by.youranimelist.service.AnimeService;
 import by.youranimelist.service.exception.ServiceException;
 import by.youranimelist.service.factory.ServiceFactory;
 import jakarta.servlet.http.HttpServletRequest;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 import java.util.List;
 
 /**
  * Command that is called when user wants to check anime list.
  */
+@Log4j2
 public class AnimeListCommand implements Command {
-    private static final Logger logger = LogManager.getLogger(AnimeListCommand.class);
     /**
      * Executes the command to display the anime list on the JSP page.
      *

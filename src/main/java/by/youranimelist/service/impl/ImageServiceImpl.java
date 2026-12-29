@@ -1,12 +1,11 @@
 package by.youranimelist.service.impl;
 
+import lombok.extern.log4j.Log4j2;
 import by.youranimelist.service.ImageService;
 import by.youranimelist.service.exception.ServiceException;
 import com.google.common.io.Files;
 import jakarta.servlet.http.Part;
 import org.apache.logging.log4j.Level;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -19,11 +18,8 @@ import java.nio.file.Paths;
  * This Class contains the implementation of the ImageService interface.
  * It provides methods for uploading images.
  */
+@Log4j2
 public class ImageServiceImpl implements ImageService {
-    /**
-     * The logger object used for logging messages.
-     */
-    private static final Logger logger = LogManager.getLogger(ImageServiceImpl.class);
     /**
      * The number of bytes to read at a time during the image upload process.
      */

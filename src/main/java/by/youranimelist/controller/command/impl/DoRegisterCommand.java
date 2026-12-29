@@ -1,5 +1,6 @@
 package by.youranimelist.controller.command.impl;
 
+import lombok.extern.log4j.Log4j2;
 import by.youranimelist.bean.User;
 import by.youranimelist.controller.RedirectAddress;
 import by.youranimelist.controller.RequestParameter;
@@ -11,15 +12,13 @@ import by.youranimelist.service.exception.ServiceException;
 import by.youranimelist.service.factory.ServiceFactory;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 /**
  * The DoRegisterCommand class is an implementation of the Command interface.
  * It handles the request to register a new user and performs the necessary operations to create the user.
  */
+@Log4j2
 public class DoRegisterCommand implements Command {
-    private static final Logger logger = LogManager.getLogger(DoRegisterCommand.class);
     /**
      * Executes the command to register a new user and performs the necessary operations to create the user.
      *

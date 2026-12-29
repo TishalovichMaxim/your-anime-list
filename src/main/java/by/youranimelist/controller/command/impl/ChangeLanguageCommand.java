@@ -1,5 +1,6 @@
 package by.youranimelist.controller.command.impl;
 
+import lombok.extern.log4j.Log4j2;
 import by.youranimelist.controller.RequestParameter;
 import by.youranimelist.controller.SessionAttribute;
 import by.youranimelist.controller.command.Command;
@@ -7,15 +8,13 @@ import by.youranimelist.controller.command.exception.CommandException;
 import by.youranimelist.view.Language;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 /**
  * The ChangeLanguageCommand class is an implementation of the Command interface.
  * It handles the request to change the language and updates the language attribute in the session.
  */
+@Log4j2
 public class ChangeLanguageCommand implements Command {
-    private static final Logger logger = LogManager.getLogger(ChangeLanguageCommand.class);
     /**
      * Executes the command to change the language and updates the language attribute in the session.
      *

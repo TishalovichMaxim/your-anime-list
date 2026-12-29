@@ -1,6 +1,9 @@
 package by.youranimelist.controller.command;
 
 import by.youranimelist.controller.command.impl.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -12,7 +15,9 @@ import java.util.Map;
  * The class follows the Singleton design pattern, ensuring that only one instance of CommandHelper exists.
  * It also provides a method to retrieve the Command object based on a given command name.
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class CommandHelper {
+    @Getter
     private static final CommandHelper instance = new CommandHelper();
     private static final Map<CommandName, Command> commands = new HashMap<>() {{
         put(CommandName.ANIME_LIST, new AnimeListCommand());
@@ -33,10 +38,6 @@ public final class CommandHelper {
         put(CommandName.PREV_ANIME, new PrevAnimeCommand());
         put(CommandName.NEXT_ANIME, new NextAnimeCommand());
     }};
-
-    public static CommandHelper getInstance() {
-        return instance;
-    }
 
     /**
      * Retrieves the Command object based on the given command name.

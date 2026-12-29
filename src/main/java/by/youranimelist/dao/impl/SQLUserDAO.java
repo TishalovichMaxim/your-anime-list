@@ -1,13 +1,12 @@
 package by.youranimelist.dao.impl;
 
+import lombok.extern.log4j.Log4j2;
 import by.youranimelist.bean.User;
 import by.youranimelist.bean.UserPrivilegeRole;
 import by.youranimelist.dao.UserDAO;
 import by.youranimelist.dao.exception.DAOException;
 import com.google.common.hash.Hashing;
 import org.apache.logging.log4j.Level;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 import java.nio.charset.StandardCharsets;
 import java.sql.*;
@@ -16,12 +15,8 @@ import java.sql.*;
  * The SQLUserDAO class is an implementation of the UserDAO interface that interacts with a SQL database.
  * It provides methods for accessing and manipulating user data in the database.
  */
+@Log4j2
 public class SQLUserDAO implements UserDAO {
-    /**
-     * The logger used for logging messages and exceptions in the SQLUserDAO class.
-     */
-    private static final Logger logger = LogManager.getLogger(SQLUserDAO.class);
-
     /**
      * Extracts a User object from the ResultSet.
      *

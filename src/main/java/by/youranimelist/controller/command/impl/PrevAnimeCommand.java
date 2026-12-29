@@ -1,19 +1,18 @@
 package by.youranimelist.controller.command.impl;
 
+import lombok.extern.log4j.Log4j2;
 import by.youranimelist.controller.RedirectAddress;
 import by.youranimelist.controller.RequestParameter;
 import by.youranimelist.controller.command.Command;
 import by.youranimelist.controller.command.exception.CommandException;
 import jakarta.servlet.http.HttpServletRequest;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 /**
  * The PrevAnimeCommand class is an implementation of the Command interface.
  * It represents a command that handles the request to navigate to the previous page of anime listings.
  */
+@Log4j2
 public class PrevAnimeCommand implements Command {
-    private static final Logger logger = LogManager.getLogger(PrevAnimeCommand.class);
     /**
      * Executes the command to navigate to the previous page of anime listings.
      *

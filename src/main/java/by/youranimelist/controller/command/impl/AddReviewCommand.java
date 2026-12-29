@@ -1,5 +1,6 @@
 package by.youranimelist.controller.command.impl;
 
+import lombok.extern.log4j.Log4j2;
 import by.youranimelist.bean.AnimeReview;
 import by.youranimelist.bean.User;
 import by.youranimelist.controller.RedirectAddress;
@@ -13,15 +14,13 @@ import by.youranimelist.service.exception.ServiceException;
 import by.youranimelist.service.factory.ServiceFactory;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 /**
  * The AddReviewCommand class is an implementation of the Command interface.
  * It handles the request to add a review for an anime and redirects to the appropriate page.
  */
+@Log4j2
 public class AddReviewCommand implements Command {
-    private static final Logger logger = LogManager.getLogger(AddReviewCommand.class);
     /**
      * Executes the command to add a review for an anime.
      *

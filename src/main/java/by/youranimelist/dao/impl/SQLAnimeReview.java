@@ -1,11 +1,10 @@
 package by.youranimelist.dao.impl;
 
+import lombok.extern.log4j.Log4j2;
 import by.youranimelist.bean.AnimeReview;
 import by.youranimelist.dao.ReviewDAO;
 import by.youranimelist.dao.exception.DAOException;
 import org.apache.logging.log4j.Level;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -16,9 +15,8 @@ import java.sql.SQLException;
  * SQLAnimeReview is an implementation of the ReviewDAO interface that provides methods for adding and retrieving anime reviews from a SQL database.
  */
 
+@Log4j2
 public class SQLAnimeReview implements ReviewDAO {
-    private static final Logger logger = LogManager.getLogger(SQLAnimeReview.class);
-
     /**
      * Adds a new anime review to the database.
      *
