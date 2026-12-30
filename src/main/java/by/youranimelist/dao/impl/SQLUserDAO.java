@@ -46,14 +46,19 @@ public class SQLUserDAO implements UserDAO {
     @Override
     public User getUser(int userId) throws DAOException {
         ConnectionPool connectionPool = ConnectionPool.getConnectionPool();
-        String sql = "SELECT u.*, r.name AS role_name FROM users u join role r" +
-                " ON u.role_id = r.id WHERE u.id = " + userId + ";";
+        String sql = """
+                SELECT u.*, r.name AS role_name
+                FROM users u JOIN role r ON u.role_id = r.id
+                WHERE u.id = ?;
+                """;
         User user = null;
         try (Connection connection = connectionPool.getConnection();
-             Statement statement = connection.createStatement();
-             ResultSet rs = statement.executeQuery(sql)) {
-            if (rs.next()) {
-                user = extractUser(rs);
+             PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+            preparedStatement.setInt(1, userId);
+            try (ResultSet rs = preparedStatement.executeQuery()) {
+                if (rs.next()) {
+                    user = extractUser(rs);
+                }
             }
         } catch (SQLException | InterruptedException e) {
             logger.log(Level.ERROR, "Error in getting user from db.");
@@ -77,19 +82,22 @@ public class SQLUserDAO implements UserDAO {
                 .hashString(password, StandardCharsets.UTF_8)
                 .toString();
 
-        String sql = String.format(
-                "select users.*, r.name as role_name from users "
-                        + "join role r on users.role_id = r.id "
-                        + "where users.login = '%s' and users.password = '%s' "
-                        + "limit 1;",
-                login, passwordHash);
+        String sql = """
+                SELECT users.*, r.name AS role_name
+                FROM users JOIN role r ON users.role_id = r.id
+                WHERE users.login = ? AND users.password = ?
+                LIMIT 1;
+                """;
 
         User user = null;
         try (Connection connection = connectionPool.getConnection();
-             Statement statement = connection.createStatement();
-             ResultSet rs = statement.executeQuery(sql)) {
-            if (rs.next()) {
-                user = extractUser(rs);
+             PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+            preparedStatement.setString(1, login);
+            preparedStatement.setString(2, passwordHash);
+            try (ResultSet rs = preparedStatement.executeQuery()) {
+                if (rs.next()) {
+                    user = extractUser(rs);
+                }
             }
         } catch (SQLException | InterruptedException e) {
             logger.log(Level.ERROR, "Error in user sign in db level.");
@@ -117,9 +125,10 @@ public class SQLUserDAO implements UserDAO {
                 .toString();
 
         ConnectionPool connectionPool = ConnectionPool.getConnectionPool();
-        String registerUserSql = "INSERT INTO users"
-                + "(login, password, role_id, status_value, image_path, ban)"
-                + "values(?, ?, ?, ?, ?, ?);";
+        String registerUserSql = """
+                INSERT INTO users(login, password, role_id, status_value, image_path, ban)
+                VALUES(?, ?, ?, ?, ?, ?);
+                """;
 
         try (Connection connection = connectionPool.getConnection();
             PreparedStatement preparedStatement = connection.

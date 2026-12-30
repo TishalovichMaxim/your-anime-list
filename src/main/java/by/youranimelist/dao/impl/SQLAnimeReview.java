@@ -27,9 +27,10 @@ public class SQLAnimeReview implements ReviewDAO {
     @Override
     public AnimeReview addReview(AnimeReview animeReview) throws DAOException {
         ConnectionPool connectionPool = ConnectionPool.getConnectionPool();
-        String registerUserSql = "INSERT INTO review"
-                + "(user_id, anime_id, rate, comment)"
-                + "values(?, ?, ?, ?);";
+        String registerUserSql = """
+                INSERT INTO review(user_id, anime_id, rate, comment)
+                VALUES(?, ?, ?, ?);
+                """;
 
         try (Connection connection = connectionPool.getConnection();
              PreparedStatement preparedStatement = connection
@@ -62,9 +63,11 @@ public class SQLAnimeReview implements ReviewDAO {
     @Override
     public AnimeReview getReview(int userId, int animeId) throws DAOException {
         ConnectionPool connectionPool = ConnectionPool.getConnectionPool();
-        String sql = "SELECT review.*, users.login"
-                + " FROM review JOIN users ON users.id = review.user_id"
-                + " WHERE user_id = ? AND anime_id = ?;";
+        String sql = """
+                SELECT review.*, users.login
+                FROM review JOIN users ON users.id = review.user_id
+                WHERE user_id = ? AND anime_id = ?;
+                """;
 
         AnimeReview animeReview = null;
         try (Connection connection = connectionPool.getConnection();

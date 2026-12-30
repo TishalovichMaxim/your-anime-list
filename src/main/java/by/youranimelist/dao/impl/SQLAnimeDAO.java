@@ -27,8 +27,10 @@ public class SQLAnimeDAO implements AnimeDAO {
     @Override
     public boolean addAnime(Anime anime) throws DAOException {
         int nRowsAffected;
-        String sql = "INSERT INTO anime(name, author, rating, image_path, year, description) " +
-                "VALUES(?, ?, ?, ?, ?, ?);";
+        String sql = """
+                INSERT INTO anime(name, author, rating, image_path, year, description)
+                VALUES(?, ?, ?, ?, ?, ?);
+                """;
 
         ConnectionPool connectionPool = ConnectionPool.getConnectionPool();
         try (Connection connection = connectionPool.getConnection();
@@ -169,8 +171,11 @@ public class SQLAnimeDAO implements AnimeDAO {
     public List<AnimeReview> getAnimeReviews(int animeId) throws DAOException {
         List<AnimeReview> reviews = new ArrayList<>();
         ConnectionPool connectionPool = ConnectionPool.getConnectionPool();
-        String sql = "SELECT r.id, user_id, anime_id, rate, comment, login" +
-                " FROM review r JOIN users u ON r.user_id = u.id WHERE anime_id = ?;";
+        String sql = """
+                SELECT r.id, user_id, anime_id, rate, comment, login
+                FROM review r JOIN users u ON r.user_id = u.id
+                WHERE anime_id = ?;
+                """;
 
         try (Connection connection = connectionPool.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
