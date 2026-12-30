@@ -1,14 +1,16 @@
 services:
-  mysql:
-    image: mysql:8.0
-    container_name: youranimelist-mysql
+  postgres:
+    image: postgres:16
+    container_name: youranimelist-postgres
     environment:
-      MYSQL_ROOT_PASSWORD: somepassword
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: somepassword
+      POSTGRES_DB: my_anime_list
     ports:
-      - "3306:3306"
+      - "5432:5432"
     volumes:
       - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
-      - mysql-data:/var/lib/mysql
+      - postgres-data:/var/lib/postgresql/data
 
 volumes:
-  mysql-data:
+  postgres-data:

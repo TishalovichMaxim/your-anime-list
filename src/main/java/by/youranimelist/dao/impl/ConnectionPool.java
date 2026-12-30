@@ -12,7 +12,7 @@ import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Class that represents pool of connection to mysql database.
+ * Class that represents pool of connection to PostgreSQL database.
  */
 @Log4j2
 public class ConnectionPool {
@@ -23,13 +23,13 @@ public class ConnectionPool {
     /**
      * Constant, that represents address of jdbc.
      */
-    private static final String URL = "jdbc:mysql://localhost:3306/my_anime_list";
+    private static final String URL = "jdbc:postgresql://localhost:5432/my_anime_list";
     /**
-     * Constant, that represents login for mysql.
+     * Constant, that represents login for PostgreSQL.
      */
-    private static final String USER = "root";
+    private static final String USER = "postgres";
     /**
-     * Constant, that represents password for mysql.
+     * Constant, that represents password for PostgreSQL.
      */
     private static final String PASSWORD = "somepassword";
     /**

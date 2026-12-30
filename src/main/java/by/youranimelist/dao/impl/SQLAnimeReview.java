@@ -62,8 +62,8 @@ public class SQLAnimeReview implements ReviewDAO {
     @Override
     public AnimeReview getReview(int userId, int animeId) throws DAOException {
         ConnectionPool connectionPool = ConnectionPool.getConnectionPool();
-        String sql = "SELECT review.*, user.login"
-                + " FROM review JOIN user ON user.id = review.user_id"
+        String sql = "SELECT review.*, users.login"
+                + " FROM review JOIN users ON users.id = review.user_id"
                 + " WHERE user_id = ? AND anime_id = ?;";
 
         AnimeReview animeReview = null;

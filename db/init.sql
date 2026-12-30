@@ -1,5 +1,4 @@
-CREATE DATABASE IF NOT EXISTS my_anime_list CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE my_anime_list;
+-- The database itself (my_anime_list) is created by the POSTGRES_DB variable in docker-compose.yml.
 
 CREATE TABLE role (
     id   INT PRIMARY KEY,
@@ -12,26 +11,26 @@ INSERT INTO role (id, name) VALUES
     (2, 'visitor'),
     (3, 'user');
 
-CREATE TABLE user (
-    id           INT AUTO_INCREMENT PRIMARY KEY,
+CREATE TABLE users (
+    id           SERIAL PRIMARY KEY,
     login        VARCHAR(64)  NOT NULL UNIQUE,
     password     CHAR(64)     NOT NULL,
     role_id      INT          NOT NULL,
-    status_value FLOAT        NOT NULL DEFAULT 0,
+    status_value REAL         NOT NULL DEFAULT 0,
     image_path   VARCHAR(255) NULL,
     ban          BOOLEAN      NOT NULL DEFAULT FALSE,
     FOREIGN KEY (role_id) REFERENCES role (id)
 );
 
 -- admin1 / admin123 (must satisfy CredentialsValidator; password stored as SHA-256)
-INSERT INTO user (login, password, role_id) VALUES
-    ('admin1', SHA2('admin123', 256), 1);
+INSERT INTO users (login, password, role_id) VALUES
+    ('admin1', encode(sha256('admin123'::bytea), 'hex'), 1);
 
 CREATE TABLE anime (
-    id          INT AUTO_INCREMENT PRIMARY KEY,
+    id          SERIAL PRIMARY KEY,
     name        VARCHAR(255) NOT NULL,
     author      VARCHAR(255) NOT NULL,
-    rating      FLOAT        NOT NULL DEFAULT 0,
+    rating      REAL         NOT NULL DEFAULT 0,
     image_path  VARCHAR(255) NULL,
     year        INT          NOT NULL,
     description TEXT
@@ -39,12 +38,12 @@ CREATE TABLE anime (
 
 -- Column order matters: SQLAnimeReview.getReview reads columns by index.
 CREATE TABLE review (
-    id       INT AUTO_INCREMENT PRIMARY KEY,
+    id       SERIAL PRIMARY KEY,
     user_id  INT   NOT NULL,
     anime_id INT   NOT NULL,
-    rate     FLOAT NOT NULL,
+    rate     REAL  NOT NULL,
     comment  TEXT,
-    FOREIGN KEY (user_id)  REFERENCES user (id),
+    FOREIGN KEY (user_id)  REFERENCES users (id),
     FOREIGN KEY (anime_id) REFERENCES anime (id) ON DELETE CASCADE
 );
 

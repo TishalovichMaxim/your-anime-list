@@ -30,7 +30,7 @@ public class Controller extends HttpServlet {
     @Override
     public void init() {
         try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
+            Class.forName("org.postgresql.Driver");
         } catch (ClassNotFoundException e) {
             logger.log(Level.FATAL, "JDBC driver class not found.");
         }

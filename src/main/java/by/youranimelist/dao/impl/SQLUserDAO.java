@@ -46,7 +46,7 @@ public class SQLUserDAO implements UserDAO {
     @Override
     public User getUser(int userId) throws DAOException {
         ConnectionPool connectionPool = ConnectionPool.getConnectionPool();
-        String sql = "SELECT u.*, r.name AS role_name FROM user u join role r" +
+        String sql = "SELECT u.*, r.name AS role_name FROM users u join role r" +
                 " ON u.role_id = r.id WHERE u.id = " + userId + ";";
         User user = null;
         try (Connection connection = connectionPool.getConnection();
@@ -78,9 +78,9 @@ public class SQLUserDAO implements UserDAO {
                 .toString();
 
         String sql = String.format(
-                "select user.*, r.name as role_name from user "
-                        + "join role r on user.role_id = r.id "
-                        + "where user.login = '%s' and user.password = '%s' "
+                "select users.*, r.name as role_name from users "
+                        + "join role r on users.role_id = r.id "
+                        + "where users.login = '%s' and users.password = '%s' "
                         + "limit 1;",
                 login, passwordHash);
 
@@ -117,7 +117,7 @@ public class SQLUserDAO implements UserDAO {
                 .toString();
 
         ConnectionPool connectionPool = ConnectionPool.getConnectionPool();
-        String registerUserSql = "INSERT INTO user"
+        String registerUserSql = "INSERT INTO users"
                 + "(login, password, role_id, status_value, image_path, ban)"
                 + "values(?, ?, ?, ?, ?, ?);";
 
@@ -158,7 +158,7 @@ public class SQLUserDAO implements UserDAO {
     public void ban(int userId) throws DAOException {
         ConnectionPool connectionPool = ConnectionPool.getConnectionPool();
 
-        String sql = "UPDATE user SET ban = TRUE WHERE id = ?;";
+        String sql = "UPDATE users SET ban = TRUE WHERE id = ?;";
         int nEffectedRows;
 
         try (Connection connection = connectionPool.getConnection();
@@ -184,7 +184,7 @@ public class SQLUserDAO implements UserDAO {
     public void unban(int userId) throws DAOException {
         ConnectionPool connectionPool = ConnectionPool.getConnectionPool();
 
-        String sql = "UPDATE user SET ban = FALSE WHERE id = ?;";
+        String sql = "UPDATE users SET ban = FALSE WHERE id = ?;";
         int nEffectedRows;
 
         try (Connection connection = connectionPool.getConnection();

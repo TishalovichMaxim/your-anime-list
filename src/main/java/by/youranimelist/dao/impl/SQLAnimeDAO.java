@@ -170,7 +170,7 @@ public class SQLAnimeDAO implements AnimeDAO {
         List<AnimeReview> reviews = new ArrayList<>();
         ConnectionPool connectionPool = ConnectionPool.getConnectionPool();
         String sql = "SELECT r.id, user_id, anime_id, rate, comment, login" +
-                " FROM review r JOIN user u ON r.user_id = u.id WHERE anime_id = ?;";
+                " FROM review r JOIN users u ON r.user_id = u.id WHERE anime_id = ?;";
 
         try (Connection connection = connectionPool.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
